@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "groups": [
     {
       "name": "google",
@@ -578,11 +578,15 @@
       "enabled": true,
       "domains": [],
       "domain_suffixes": [
-        "rutracker.org"
+        "rutracker.org",
+        "rutracker.cc",
+        "rutracker.wiki",
+        "t-ru.org"
       ],
       "cidrs": [],
       "sources": [
-        "seg-list-v2.json от 2026-11-16 (проба seg-access.log, ручная правка групп)"
+        "seg-list-v2.json от 2026-11-16 (проба seg-access.log, ручная правка групп)",
+        "список зеркал и доменов от пользователя"
       ]
     },
     {
@@ -591,11 +595,32 @@
       "enabled": true,
       "domains": [],
       "domain_suffixes": [
-        "rutor.info"
+        "rutor.info",
+        "rutor.is",
+        "6tor.org",
+        "rutor.lib",
+        "cdnbunny.org"
       ],
       "cidrs": [],
       "sources": [
-        "seg-list-v2.json от 2026-11-16 (проба seg-access.log, ручная правка групп)"
+        "seg-list-v2.json от 2026-11-16 (проба seg-access.log, ручная правка групп)",
+        "список зеркал и доменов от пользователя"
+      ]
+    },
+    {
+      "name": "flibusta",
+      "title": "Flibusta",
+      "enabled": true,
+      "domains": [],
+      "domain_suffixes": [
+        "flibusta.is",
+        "flibusta.net",
+        "flibusta.lib",
+        "flisland.net"
+      ],
+      "cidrs": [],
+      "sources": [
+        "список зеркал и доменов от пользователя"
       ]
     },
     {
