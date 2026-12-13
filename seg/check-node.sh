@@ -246,8 +246,10 @@ fi
 
 DISK_WARN_PERCENT=75
 MEMORY_WARN_AVAILABLE_PERCENT=15
-JOURNAL_WARN_BYTES=$((180 * 1024 * 1024))
-VARLOG_WARN_BYTES=$((300 * 1024 * 1024))
+# journald keeps itself at SystemMaxUse=200M (a full journal is the normal state), so the journal threshold
+# is above that limit: it fires only when the limit does not work or foreign journals pile up.
+JOURNAL_WARN_BYTES=$((250 * 1024 * 1024))
+VARLOG_WARN_BYTES=$((400 * 1024 * 1024))
 
 disk_used="$(df -P / | awk 'NR == 2 { gsub("%", "", $5); print $5 }')"
 disk_free="$(df -Ph / | awk 'NR == 2 { print $4 }')"
@@ -263,8 +265,9 @@ mem_state=OK
 [[ "$mem_available_percent" -lt "$MEMORY_WARN_AVAILABLE_PERCENT" ]] && mem_state=WARN
 echo "CHECK MEMORY=${mem_state} available=${mem_available_percent}% ($((mem_available_kb / 1024)) MB of $((mem_total_kb / 1024)) MB)"
 
-journal_bytes="$(du -sb /var/log/journal 2>/dev/null | awk '{ print $1 }')"
-varlog_bytes="$(du -sxb /var/log 2>/dev/null | awk '{ print $1 }')"
+# Allocated size, as journald counts it: -b (apparent size) also counts the part of archived journal files that is not allocated.
+journal_bytes="$(du -sB1 /var/log/journal 2>/dev/null | awk '{ print $1 }')"
+varlog_bytes="$(du -sxB1 /var/log 2>/dev/null | awk '{ print $1 }')"
 journal_bytes="${journal_bytes:-0}"
 varlog_bytes="${varlog_bytes:-0}"
 journal_state=OK

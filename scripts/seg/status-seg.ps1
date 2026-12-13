@@ -145,7 +145,7 @@ foreach ($node in @($Gateway, $Exit)) {
 }
 
 Write-Host ''
-Write-Host 'Thresholds: disk and inodes below 75%, available memory at least 15%, journald below 180 MB, /var/log below 300 MB.'
+Write-Host 'Thresholds: disk and inodes below 75%, available memory at least 15%, journald below 250 MB (its limit is 200 MB), /var/log below 400 MB.'
 Write-Host 'Client addresses: distinct external addresses with an established connection to the VLESS port (no names: sing-box keeps no per-user counters).'
 
 if ($Unreachable -gt 0) {
